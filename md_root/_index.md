@@ -20,6 +20,8 @@
 
 [unix-v6.](https://github.com/keithxc/unix-v6)
 
+[padtype 手柄键位卡.](https://keithxc.github.io/padtype/)
+
 [linux上使用v4l2取流、等.](https://github.com/keithxc/VIDEO)
 
 ## Other URL:
