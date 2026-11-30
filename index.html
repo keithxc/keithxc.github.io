@@ -1,24 +1,579 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta name="msvalidate.01" content="3CB7DF046BE5EF4DFBEC3E6B3EF96CB3" />
-    <meta name="google-site-verification" content="IuaOGol3lfgIq-uHWrhfslKQOp09NKkkjckzNI1vvVA" />
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keith's Blog</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/marked@4.0.13/marked.min.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="msvalidate.01" content="3CB7DF046BE5EF4DFBEC3E6B3EF96CB3" />
+  <meta name="google-site-verification" content="IuaOGol3lfgIq-uHWrhfslKQOp09NKkkjckzNI1vvVA" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{var t=localStorage.getItem("keithmo_theme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <title>KeithMo — Native &amp; Local-First Software</title>
+  <meta name="description" content="Independent native software by KeithMo (@keithxc): DeskPort, SilexNib, Nib, Darkroom Kit, FloatingBall, and tio-gui. Built in C++20/Qt and Swift for macOS, Linux, Windows, and iOS." />
+  <meta property="og:title" content="KeithMo — Native &amp; Local-First Software" />
+  <meta property="og:description" content="Independent desktop and Apple-platform apps crafted in native C++20/Qt and Swift — DeskPort, SilexNib, Nib, Darkroom Kit, FloatingBall, and tio-gui." />
+  <meta property="og:image" content="https://keithxc.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="KeithMo software portfolio featuring DeskPort, SilexNib, Nib, Darkroom Kit, FloatingBall, and tio-gui" />
+  <meta property="og:url" content="https://keithxc.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KeithMo — Native &amp; Local-First Software" />
+  <meta name="twitter:description" content="DeskPort, SilexNib, Nib, Darkroom Kit, FloatingBall &amp; tio-gui — pure native, local-first software with zero Electron." />
+  <meta name="twitter:image" content="https://keithxc.github.io/assets/og-card.png" />
+  <link rel="canonical" href="https://keithxc.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand.svg" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-    <div class="sidebar" id="sidebar">
-        <div id="fileTree"></div>
-    </div>
-    <button id="toggleButton" onclick="toggleSidebar()">目录</button>
-    <div class="content" id="content"></div>
-    <div id="timestamp"></div>
-    <script src="script.js"></script>
-</body>
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="a11y.skip">Skip to main content</a>
 
+  <header class="topbar" id="topBar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="KeithMo home">
+        <img src="assets/brand.svg" width="30" height="30" alt="" />
+        <span class="brand-name">KeithMo</span>
+        <span class="brand-handle">/ keithxc</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#software" data-i18n="nav.software">Software</a>
+        <a href="#utilities" data-i18n="nav.utilities">Open Source</a>
+        <a href="#craft" data-i18n="nav.craft">Craft</a>
+        <a href="#contact" data-i18n="nav.contact">Links</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="themeToggle" class="icon-btn theme-toggle">
+          <span class="theme-opt-light">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+            </svg>
+            <span class="visually-hidden" data-i18n="theme.toLight">Switch to light theme</span>
+          </span>
+          <span class="theme-opt-dark">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span class="visually-hidden" data-i18n="theme.toDark">Switch to dark theme</span>
+          </span>
+        </button>
+
+        <label class="visually-hidden" for="langPicker" data-i18n="nav.languageLabel">Language</label>
+        <select id="langPicker" class="lang-select">
+          <option value="en">English</option>
+          <option value="zh-TW">繁體中文（台灣）</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="de">Deutsch</option>
+        </select>
+
+        <a class="nav-cta" href="https://github.com/keithxc" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <button type="button" id="menuToggle" class="icon-btn menu-toggle" aria-label="Open menu" data-i18n-aria="nav.openMenu" aria-expanded="false" aria-controls="navDrawer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="drawer" id="navDrawer" aria-label="Navigation menu" data-i18n-aria="nav.drawerLabel">
+    <div class="drawer-scroller">
+      <nav class="drawer-sheet" aria-label="Mobile">
+        <div class="drawer-head">
+          <span class="drawer-title">KeithMo</span>
+          <button type="button" id="drawerClose" class="icon-btn" aria-label="Close menu" data-i18n-aria="nav.closeMenu" autofocus>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <ul class="drawer-list">
+          <li><a href="#software" data-i18n="nav.software">Software</a></li>
+          <li><a href="#utilities" data-i18n="nav.utilities">Open Source</a></li>
+          <li><a href="#craft" data-i18n="nav.craft">Craft</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Links</a></li>
+        </ul>
+        <div class="drawer-divider" aria-hidden="true"></div>
+        <ul class="drawer-list drawer-list-sub">
+          <li><a href="/deskport/" data-product-link="deskport">DeskPort</a></li>
+          <li><a href="/silexnib/">SilexNib</a></li>
+          <li><a href="/nib-site/index-en.html">Nib</a></li>
+          <li><a href="/darkroom-kit-site/" data-product-link="darkroom">Darkroom Kit</a></li>
+          <li><a href="/floatingball/">FloatingBall</a></li>
+          <li><a href="https://github.com/keithxc/tio-gui" rel="noopener noreferrer">tio-gui</a></li>
+        </ul>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Independent Software · C++20 / Qt · Swift · NixOS</p>
+          <h1 id="main-content" tabindex="-1" data-i18n="hero.title">Native software built to stay fast, local, and yours.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">Independent desktop and Apple-platform apps crafted from first principles — zero Electron shells, no forced cloud accounts, and clean file formats you own outright.</p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#software" data-i18n="hero.explore">Explore Software</a>
+            <a class="btn btn-secondary" href="https://apps.apple.com/developer/id6810277149" rel="noopener noreferrer" data-i18n="hero.appStore">App Store</a>
+            <a class="btn btn-ghost" href="https://github.com/keithxc" rel="noopener noreferrer">GitHub</a>
+          </div>
+
+          <ul class="hero-stats" role="list">
+            <li><strong data-i18n="hero.stat1Num">6</strong> <span data-i18n="hero.stat1Label">Flagship apps</span></li>
+            <li><strong data-i18n="hero.stat2Num">4</strong> <span data-i18n="hero.stat2Label">On Apple App Store</span></li>
+            <li><strong data-i18n="hero.stat3Num">0</strong> <span data-i18n="hero.stat3Label">Trackers or Electron</span></li>
+          </ul>
+        </div>
+
+        <aside class="dock-panel" aria-label="Featured software quick launch" data-i18n-aria="hero.dockAria">
+          <div class="dock-header">
+            <span class="dock-label" data-i18n="hero.dockTitle">App Directory</span>
+            <span class="dock-count">keithxc.github.io</span>
+          </div>
+          <ul class="dock-grid" role="list">
+            <li>
+              <a class="dock-tile" href="/deskport/" data-product-link="deskport">
+                <span class="app-icon app-icon-crop-deskport">
+                  <img src="assets/icons/deskport.svg" width="56" height="56" alt="" fetchpriority="high" />
+                </span>
+                <span class="dock-name">DeskPort</span>
+                <span class="dock-role" data-i18n="dock.deskport">Remote Desktop</span>
+              </a>
+            </li>
+            <li>
+              <a class="dock-tile" href="/silexnib/">
+                <span class="app-icon app-icon-crop-silex">
+                  <img src="assets/icons/silexnib.svg" width="56" height="56" alt="" fetchpriority="high" />
+                </span>
+                <span class="dock-name">SilexNib</span>
+                <span class="dock-role" data-i18n="dock.silexnib">Notes &amp; Ink</span>
+              </a>
+            </li>
+            <li>
+              <a class="dock-tile" href="/nib-site/index-en.html">
+                <span class="app-icon">
+                  <img class="icon-for-light" src="assets/icons/nib-light.svg" width="56" height="56" alt="" />
+                  <img class="icon-for-dark" src="assets/icons/nib-dark.svg" width="56" height="56" alt="" />
+                </span>
+                <span class="dock-name">Nib</span>
+                <span class="dock-role" data-i18n="dock.nib">Receipts</span>
+              </a>
+            </li>
+            <li>
+              <a class="dock-tile" href="/darkroom-kit-site/" data-product-link="darkroom">
+                <span class="app-icon">
+                  <picture>
+                    <source srcset="assets/icons/darkroom-kit.webp" type="image/webp" />
+                    <img src="assets/icons/darkroom-kit.png" width="56" height="56" alt="" />
+                  </picture>
+                </span>
+                <span class="dock-name">Darkroom Kit</span>
+                <span class="dock-role" data-i18n="dock.darkroom">RAW Cleaner</span>
+              </a>
+            </li>
+            <li>
+              <a class="dock-tile" href="/floatingball/">
+                <span class="app-icon app-icon-circle">
+                  <img src="assets/icons/floatingball.svg" width="56" height="56" alt="" />
+                </span>
+                <span class="dock-name">FloatingBall</span>
+                <span class="dock-role" data-i18n="dock.floatingball">Touch Hub</span>
+              </a>
+            </li>
+            <li>
+              <a class="dock-tile" href="https://github.com/keithxc/tio-gui" rel="noopener noreferrer">
+                <span class="app-icon">
+                  <picture>
+                    <source srcset="assets/icons/tio-gui.webp" type="image/webp" />
+                    <img src="assets/icons/tio-gui.png" width="56" height="56" alt="" />
+                  </picture>
+                </span>
+                <span class="dock-name">tio-gui</span>
+                <span class="dock-role" data-i18n="dock.tiogui">Serial GUI</span>
+              </a>
+            </li>
+          </ul>
+          <p class="dock-hint" data-i18n="hero.dockHint">Select any app to open its dedicated product page.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="software">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="software.heading">Featured Software</h2>
+            <p class="section-sub" data-i18n="software.sub">Each card links directly to the product's dedicated page, downloads, and documentation.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter software by platform" data-i18n-aria="filter.groupAria">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true" data-i18n="filter.all">All (6)</button>
+            <button type="button" class="filter-pill" data-filter="desktop" aria-pressed="false" data-i18n="filter.desktop">Desktop</button>
+            <button type="button" class="filter-pill" data-filter="ios" aria-pressed="false" data-i18n="filter.ios">iOS &amp; iPadOS</button>
+            <button type="button" class="filter-pill" data-filter="oss" aria-pressed="false" data-i18n="filter.oss">Open Source</button>
+          </div>
+        </div>
+
+        <p id="filterStatus" class="visually-hidden" role="status" aria-live="polite"></p>
+
+        <div class="cards-grid" id="softwareGrid">
+          <!-- 1. DeskPort -->
+          <article class="app-card" id="card-deskport" data-tags="desktop ios oss" style="--card-accent-light:#16736E;--card-accent-dark:#5EEAD4;">
+            <header class="app-card-head">
+              <span class="app-icon app-icon-lg app-icon-crop-deskport">
+                <img src="assets/icons/deskport.svg" width="60" height="60" alt="" loading="lazy" />
+              </span>
+              <div class="app-card-titles">
+                <div class="app-card-row">
+                  <h3><a class="card-link" href="/deskport/" data-product-link="deskport">DeskPort</a></h3>
+                  <span class="visit-chip" aria-hidden="true">
+                    <span data-i18n="card.productPage">Product page</span>
+                    <span class="arrow">↗</span>
+                  </span>
+                </div>
+                <p class="app-subtitle" data-i18n="app.deskport.sub">Low-latency remote desktop for your own computers</p>
+              </div>
+            </header>
+
+            <div class="app-card-body">
+              <div class="badge-row">
+                <span class="badge badge-accent" data-i18n="app.deskport.model">Desktop OSS · iOS $4.99</span>
+                <span class="badge">macOS · Linux · Windows · iPad / iPhone</span>
+              </div>
+              <p class="app-desc" data-i18n="app.deskport.desc">Free, open-source desktop host and viewer (v2.9.3), paired with a native App Store client for iPad and iPhone featuring adaptive display sizing, direct touch or trackpad input, and hardware-accelerated streaming.</p>
+            </div>
+
+            <footer class="app-card-foot">
+              <a class="link-pill" href="https://apps.apple.com/app/deskport/id6812389978" rel="noopener noreferrer">App Store<span class="visually-hidden"> — DeskPort</span></a>
+              <a class="link-pill" href="https://github.com/keithxc/deskport/releases/latest" rel="noopener noreferrer"><span data-i18n="link.desktopDownload">Desktop Releases</span><span class="visually-hidden"> — DeskPort</span></a>
+              <a class="link-pill" href="https://github.com/keithxc/deskport" rel="noopener noreferrer">GitHub<span class="visually-hidden"> — DeskPort</span></a>
+            </footer>
+          </article>
+
+          <!-- 2. SilexNib -->
+          <article class="app-card" id="card-silexnib" data-tags="desktop ios" style="--card-accent-light:#2B5B84;--card-accent-dark:#7EB2DF;">
+            <header class="app-card-head">
+              <span class="app-icon app-icon-lg app-icon-crop-silex">
+                <img src="assets/icons/silexnib.svg" width="60" height="60" alt="" loading="lazy" />
+              </span>
+              <div class="app-card-titles">
+                <div class="app-card-row">
+                  <h3><a class="card-link" href="/silexnib/">SilexNib</a></h3>
+                  <span class="visit-chip" aria-hidden="true">
+                    <span data-i18n="card.productPage">Product page</span>
+                    <span class="arrow">↗</span>
+                  </span>
+                </div>
+                <p class="app-subtitle" data-i18n="app.silexnib.sub">Offline Markdown, EPUB/PDF books &amp; Apple Pencil notebooks</p>
+              </div>
+            </header>
+
+            <div class="app-card-body">
+              <div class="badge-row">
+                <span class="badge badge-accent" data-i18n="app.silexnib.model">Free · Pure Native</span>
+                <span class="badge">macOS · Linux · iPadOS · iOS</span>
+              </div>
+              <p class="app-desc" data-i18n="app.silexnib.desc">C++20/Qt desktop and Swift/Metal Apple workspace with zero WebView or Electron. Unifies live Markdown notes, daily journals, native EPUB/PDF reading, open .snb handwriting notebooks, and zero-server mTLS 1.3 P2P sync.</p>
+            </div>
+
+            <footer class="app-card-foot">
+              <a class="link-pill" href="https://apps.apple.com/app/silexnib/id6839505185" rel="noopener noreferrer">App Store<span class="visually-hidden"> — SilexNib</span></a>
+              <a class="link-pill" href="https://github.com/keithxc/silexnib/releases/latest" rel="noopener noreferrer"><span data-i18n="link.desktopDownload">Desktop Releases</span><span class="visually-hidden"> — SilexNib</span></a>
+              <a class="link-pill" href="https://github.com/keithxc/silexnib" rel="noopener noreferrer"><span data-i18n="link.specRepo">Format &amp; Releases</span><span class="visually-hidden"> — SilexNib</span></a>
+            </footer>
+          </article>
+
+          <!-- 3. Nib -->
+          <article class="app-card" id="card-nib" data-tags="ios" style="--card-accent-light:#C2571A;--card-accent-dark:#FB923C;">
+            <header class="app-card-head">
+              <span class="app-icon app-icon-lg">
+                <img class="icon-for-light" src="assets/icons/nib-light.svg" width="60" height="60" alt="" loading="lazy" />
+                <img class="icon-for-dark" src="assets/icons/nib-dark.svg" width="60" height="60" alt="" loading="lazy" />
+              </span>
+              <div class="app-card-titles">
+                <div class="app-card-row">
+                  <h3><a class="card-link" href="/nib-site/index-en.html">Nib</a></h3>
+                  <span class="visit-chip" aria-hidden="true">
+                    <span data-i18n="card.productPage">Product page</span>
+                    <span class="arrow">↗</span>
+                  </span>
+                </div>
+                <p class="app-subtitle" data-i18n="app.nib.sub">On-device screenshot receipt &amp; expense tracker</p>
+              </div>
+            </header>
+
+            <div class="app-card-body">
+              <div class="badge-row">
+                <span class="badge badge-accent" data-i18n="app.nib.model">iOS · $0.99 One-Time</span>
+                <span class="badge">iPhone · iCloud / Local Markdown</span>
+              </div>
+              <p class="app-desc" data-i18n="app.nib.desc">Capture any payment screenshot or receipt, recognize amounts and categories entirely on your iPhone, and write to plain yearly Markdown ledgers stored in iCloud or your chosen folder. No subscription and no developer servers.</p>
+            </div>
+
+            <footer class="app-card-foot">
+              <a class="link-pill" href="https://apps.apple.com/app/nib-offline-receipt-tracker/id6834228540" rel="noopener noreferrer">App Store<span class="visually-hidden"> — Nib</span></a>
+              <a class="link-pill" href="/nib-site/privacy-en.html"><span data-i18n="link.privacy">Privacy</span><span class="visually-hidden"> — Nib</span></a>
+              <a class="link-pill" href="/nib-site/support-en.html"><span data-i18n="link.support">Support</span><span class="visually-hidden"> — Nib</span></a>
+            </footer>
+          </article>
+
+          <!-- 4. Darkroom Kit -->
+          <article class="app-card" id="card-darkroom" data-tags="ios" style="--card-accent-light:#C2410C;--card-accent-dark:#F97316;">
+            <header class="app-card-head">
+              <span class="app-icon app-icon-lg">
+                <picture>
+                  <source srcset="assets/icons/darkroom-kit.webp" type="image/webp" />
+                  <img src="assets/icons/darkroom-kit.png" width="60" height="60" alt="" loading="lazy" />
+                </picture>
+              </span>
+              <div class="app-card-titles">
+                <div class="app-card-row">
+                  <h3><a class="card-link" href="/darkroom-kit-site/" data-product-link="darkroom">Darkroom Kit</a></h3>
+                  <span class="visit-chip" aria-hidden="true">
+                    <span data-i18n="card.productPage">Product page</span>
+                    <span class="arrow">↗</span>
+                  </span>
+                </div>
+                <p class="app-subtitle" data-i18n="app.darkroom.sub">Safe RAW + JPEG/HEIF storage cleaner for Apple Photos</p>
+              </div>
+            </header>
+
+            <div class="app-card-body">
+              <div class="badge-row">
+                <span class="badge badge-accent" data-i18n="app.darkroom.model">iOS · $0.99 One-Time</span>
+                <span class="badge">iPhone · iPad · Apple Photos</span>
+              </div>
+              <p class="app-desc" data-i18n="app.darkroom.desc">Built for camera photographers shooting RAW + JPEG/HEIF. Creates and verifies a compressed replacement, restores regular albums, and asks before deleting the original RAW pair — with a non-destructive sample rehearsal mode.</p>
+            </div>
+
+            <footer class="app-card-foot">
+              <a class="link-pill" href="https://apps.apple.com/app/darkroom-kit/id6811562972" rel="noopener noreferrer">App Store<span class="visually-hidden"> — Darkroom Kit</span></a>
+              <a class="link-pill" href="/darkroom-kit-site/privacy.html" data-product-privacy="darkroom"><span data-i18n="link.privacy">Privacy</span><span class="visually-hidden"> — Darkroom Kit</span></a>
+              <a class="link-pill" href="/darkroom-kit-site/support.html" data-product-support="darkroom"><span data-i18n="link.support">Support</span><span class="visually-hidden"> — Darkroom Kit</span></a>
+            </footer>
+          </article>
+
+          <!-- 5. FloatingBall -->
+          <article class="app-card" id="card-floatingball" data-tags="desktop oss" style="--card-accent-light:#0B63A8;--card-accent-dark:#5AC8FA;">
+            <header class="app-card-head">
+              <span class="app-icon app-icon-lg app-icon-circle">
+                <img src="assets/icons/floatingball.svg" width="60" height="60" alt="" loading="lazy" />
+              </span>
+              <div class="app-card-titles">
+                <div class="app-card-row">
+                  <h3><a class="card-link" href="/floatingball/">FloatingBall</a></h3>
+                  <span class="visit-chip" aria-hidden="true">
+                    <span data-i18n="card.productPage">Product page</span>
+                    <span class="arrow">↗</span>
+                  </span>
+                </div>
+                <p class="app-subtitle" data-i18n="app.floatingball.sub">Touch-first floating orb &amp; zero-status-bar desktop hub</p>
+              </div>
+            </header>
+
+            <div class="app-card-body">
+              <div class="badge-row">
+                <span class="badge badge-accent" data-i18n="app.floatingball.model">Open Source · GPL-3.0</span>
+                <span class="badge">macOS 26/27 · Linux KDE Wayland</span>
+              </div>
+              <p class="app-desc" data-i18n="app.floatingball.desc">Native C++20/Qt 6 floating orb with a single-stroke radial window fan, Liquid Glass Control Center, clipboard bubble, and Orb Face Studio — giving 100% of your display back to applications.</p>
+            </div>
+
+            <footer class="app-card-foot">
+              <a class="link-pill" href="https://github.com/keithxc/floatingball" rel="noopener noreferrer"><span data-i18n="link.sourceNix">Source &amp; Nix</span><span class="visually-hidden"> — FloatingBall</span></a>
+            </footer>
+          </article>
+
+          <!-- 6. tio-gui -->
+          <article class="app-card" id="card-tiogui" data-tags="desktop oss" style="--card-accent-light:#0E7490;--card-accent-dark:#22D3EE;">
+            <header class="app-card-head">
+              <span class="app-icon app-icon-lg">
+                <picture>
+                  <source srcset="assets/icons/tio-gui.webp" type="image/webp" />
+                  <img src="assets/icons/tio-gui.png" width="60" height="60" alt="" loading="lazy" />
+                </picture>
+              </span>
+              <div class="app-card-titles">
+                <div class="app-card-row">
+                  <h3><a class="card-link" href="https://github.com/keithxc/tio-gui" rel="noopener noreferrer">tio-gui</a></h3>
+                  <span class="visit-chip" aria-hidden="true">
+                    <span data-i18n="card.repoPage">GitHub</span>
+                    <span class="arrow">↗</span>
+                  </span>
+                </div>
+                <p class="app-subtitle" data-i18n="app.tiogui.sub">Lightweight serial terminal GUI for embedded engineers</p>
+              </div>
+            </header>
+
+            <div class="app-card-body">
+              <div class="badge-row">
+                <span class="badge badge-accent" data-i18n="app.tiogui.model">Open Source · GPL-3.0</span>
+                <span class="badge">Linux · macOS · Windows</span>
+              </div>
+              <p class="app-desc" data-i18n="app.tiogui.desc">A reliable serial console built around tio (v0.4.3) with instant device discovery, automatic reconnection, structured logging, Modbus RTU / script tooling, and native packages across Linux distros, macOS, and Windows.</p>
+            </div>
+
+            <footer class="app-card-foot">
+              <a class="link-pill" href="https://github.com/keithxc/tio-gui/releases/latest" rel="noopener noreferrer"><span data-i18n="link.releases">Releases (v0.4.3)</span><span class="visually-hidden"> — tio-gui</span></a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="utilities">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="util.heading">Web Tools &amp; Open-Source Experiments</h2>
+            <p class="section-sub" data-i18n="util.sub">Focused single-purpose utilities built with the same local-first ethos.</p>
+          </div>
+        </div>
+
+        <div class="mini-grid">
+          <article class="mini-card">
+            <header class="mini-card-head">
+              <span class="app-icon app-icon-sm">
+                <img src="assets/icons/bead-pattern.svg" width="44" height="44" alt="" loading="lazy" />
+              </span>
+              <div>
+                <h3><a class="card-link" href="/bead-pattern-studio/">Bead Pattern Studio</a></h3>
+                <span class="mini-meta" data-i18n="util.bead.meta">Web App · MIT</span>
+              </div>
+            </header>
+            <p data-i18n="util.bead.desc">Zero-upload browser tool that turns photos into practical fuse bead patterns with CIEDE2000 perceptual color matching and MARD 221 palettes.</p>
+            <footer class="mini-card-foot">
+              <span class="mini-hint" aria-hidden="true" data-i18n="util.bead.action">Open Web App ↗</span>
+              <a class="link-pill" href="https://github.com/keithxc/bead-pattern-studio" rel="noopener noreferrer">GitHub<span class="visually-hidden"> — Bead Pattern Studio</span></a>
+            </footer>
+          </article>
+
+          <article class="mini-card">
+            <header class="mini-card-head">
+              <span class="app-icon app-icon-sm">
+                <img src="assets/icons/voice-input.svg" width="44" height="44" alt="" loading="lazy" />
+              </span>
+              <div>
+                <h3><a class="card-link" href="https://github.com/keithxc/voice-input" rel="noopener noreferrer">Voice Input</a></h3>
+                <span class="mini-meta" data-i18n="util.voice.meta">Linux · C17 · MIT</span>
+              </div>
+            </header>
+            <p data-i18n="util.voice.desc">Offline streaming speech-to-text for Linux desktops using PipeWire, sherpa-onnx, Fcitx5 native commit, and an adaptive Qt overlay.</p>
+            <footer class="mini-card-foot">
+              <span class="mini-hint" aria-hidden="true" data-i18n="util.repoAction">View Repository ↗</span>
+            </footer>
+          </article>
+
+          <article class="mini-card">
+            <header class="mini-card-head">
+              <span class="app-icon app-icon-sm">
+                <img src="assets/icons/ledgerlens.svg" width="44" height="44" alt="" loading="lazy" />
+              </span>
+              <div>
+                <h3><a class="card-link" href="https://github.com/keithxc/ledgerlens" rel="noopener noreferrer">LedgerLens</a></h3>
+                <span class="mini-meta" data-i18n="util.ledger.meta">C · On-Device OCR · MIT</span>
+              </div>
+            </header>
+            <p data-i18n="util.ledger.desc">~950 lines of C turning payment screenshots into structured ledger entries via local OCR and a local LLM — the precursor experiment to Nib.</p>
+            <footer class="mini-card-foot">
+              <span class="mini-hint" aria-hidden="true" data-i18n="util.repoAction">View Repository ↗</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="craft">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="craft.heading">Engineering Principles</h2>
+            <p class="section-sub" data-i18n="craft.sub">Every project shares the same baseline constraints from day one.</p>
+          </div>
+        </div>
+
+        <ol class="principles-grid">
+          <li class="principle-card">
+            <span class="principle-num" aria-hidden="true">01</span>
+            <h3 data-i18n="craft.p1.title">Pure Native Performance</h3>
+            <p data-i18n="craft.p1.desc">Written in C++20/Qt 6, C, and Swift/Metal directly against OS APIs. No bundled browsers, no Electron memory tax, and crisp startup latency.</p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num" aria-hidden="true">02</span>
+            <h3 data-i18n="craft.p2.title">Local-First Ownership</h3>
+            <p data-i18n="craft.p2.desc">Your notes, ledgers, and photos stay on your own devices in plain, inspectable formats (.md, .snb, Apple Photos). Zero ad SDKs or telemetry.</p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num" aria-hidden="true">03</span>
+            <h3 data-i18n="craft.p3.title">Reproducible Packaging</h3>
+            <p data-i18n="craft.p3.desc">Built with pinned Nix flakes, signed and notarized macOS bundles, multi-distro Linux packages, and automated regression checks before release.</p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num" aria-hidden="true">04</span>
+            <h3 data-i18n="craft.p4.title">Built From Daily Use</h3>
+            <p data-i18n="craft.p4.desc">Every app begins as a daily tool across Embedded Linux, NixOS, macOS, and iOS — refined under real workflows before shipping publicly.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Back to top">
+          <img src="assets/brand.svg" width="28" height="28" alt="" loading="lazy" />
+          <span class="brand-name">KeithMo</span>
+          <span class="brand-handle">/ keithxc</span>
+        </a>
+        <p class="footer-bio" data-i18n="footer.bio">Embedded Linux, multimedia systems, NixOS &amp; independent native software.</p>
+        <p class="footer-note" data-i18n="footer.note">Static site on GitHub Pages · Zero cookies · Zero analytics.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading" data-i18n="footer.colApps">Product Pages</h2>
+        <ul class="footer-links" role="list">
+          <li><a href="/deskport/" data-product-link="deskport">DeskPort</a></li>
+          <li><a href="/silexnib/">SilexNib</a></li>
+          <li><a href="/nib-site/index-en.html">Nib</a></li>
+          <li><a href="/darkroom-kit-site/" data-product-link="darkroom">Darkroom Kit</a></li>
+          <li><a href="/floatingball/">FloatingBall</a></li>
+          <li><a href="/bead-pattern-studio/">Bead Pattern Studio</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading" data-i18n="footer.colElsewhere">Elsewhere</h2>
+        <ul class="footer-links" role="list">
+          <li><a href="https://github.com/keithxc" rel="noopener noreferrer">GitHub (@keithxc)</a></li>
+          <li><a href="https://apps.apple.com/developer/id6810277149" rel="noopener noreferrer">Apple App Store</a></li>
+          <li><a href="https://x.com/HatarXx" rel="noopener noreferrer">X (@HatarXx)</a></li>
+          <li><a href="https://www.producthunt.com/@keithmo" rel="noopener noreferrer">Product Hunt</a></li>
+          <li><a href="https://www.youtube.com/channel/UCTnJDt4SP1l6k7eyur-_34w" rel="noopener noreferrer">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n/en.js"></script>
+  <script src="i18n/zh-TW.js"></script>
+  <script src="i18n/ja.js"></script>
+  <script src="i18n/ko.js"></script>
+  <script src="i18n/de.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>
