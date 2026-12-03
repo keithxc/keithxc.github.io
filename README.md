@@ -9,7 +9,7 @@ Personal software showcase for **KeithMo (`@keithxc`)**, hosted at [https://keit
 - **Nib** — [keithxc.github.io/nib-site/](https://keithxc.github.io/nib-site/)
 - **Darkroom Kit** — [keithxc.github.io/darkroom-kit-site/](https://keithxc.github.io/darkroom-kit-site/)
 - **FloatingBall** — [keithxc.github.io/floatingball/](https://keithxc.github.io/floatingball/) ([GitHub](https://github.com/keithxc/floatingball))
-- **tio-gui** — [github.com/keithxc/tio-gui](https://github.com/keithxc/tio-gui)
+- **tio-gui** — [keithxc.github.io/tio-gui/](https://keithxc.github.io/tio-gui/) ([GitHub](https://github.com/keithxc/tio-gui))
 - **Bead Pattern Studio** — [keithxc.github.io/bead-pattern-studio/](https://keithxc.github.io/bead-pattern-studio/)
 
 ## Architecture

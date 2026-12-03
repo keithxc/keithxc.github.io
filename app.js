@@ -26,7 +26,12 @@
   }
 
   function applyTheme(stored) {
-    if (metaScheme) metaScheme.content = stored || "light dark";
+    if (!metaScheme) return;
+    var root = document.documentElement;
+    root.setAttribute("data-theme-switching", "");
+    metaScheme.content = stored || "light dark";
+    void root.offsetWidth;
+    root.removeAttribute("data-theme-switching");
   }
 
   var themeBtn = document.getElementById("themeToggle");
@@ -100,33 +105,53 @@
     var sheet = drawer.querySelector(".drawer-sheet");
     var supportsScrollTimeline = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"));
     var supportsInitialTarget = !!(window.CSS && CSS.supports && CSS.supports("scroll-initial-target", "nearest"));
+    var reducedMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var isOpening = false;
+    var openGuardTimer = null;
+
+    function clearOpenGuard() {
+      isOpening = false;
+      if (openGuardTimer) {
+        clearTimeout(openGuardTimer);
+        openGuardTimer = null;
+      }
+    }
 
     function onDrawerOpened() {
+      clearOpenGuard();
       openBtn.setAttribute("aria-expanded", "true");
     }
 
     function onDrawerClosed() {
+      clearOpenGuard();
       if (drawer.open) drawer.close();
       openBtn.setAttribute("aria-expanded", "false");
     }
 
     function openDrawer() {
+      isOpening = true;
+      if (openGuardTimer) clearTimeout(openGuardTimer);
+      openGuardTimer = setTimeout(clearOpenGuard, 500);
       if (!drawer.open) drawer.showModal();
-      if (!supportsInitialTarget && scroller) {
+      openBtn.setAttribute("aria-expanded", "true");
+      if (!scroller) return;
+      if (!supportsScrollTimeline) {
+        drawer.style.setProperty("--drawer-backdrop", "1");
+      }
+      if (!supportsInitialTarget && !reducedMotionMQ.matches) {
         scroller.scrollTo({ left: scroller.offsetWidth, behavior: "instant" });
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            scroller.scrollTo({ left: 0, behavior: "auto" });
-          });
-        });
-      } else if (scroller) {
-        scroller.scrollTo({ left: 0, behavior: "auto" });
+        setTimeout(function () {
+          if (drawer.open) scroller.scrollTo({ left: 0, behavior: "auto" });
+        }, 16);
+      } else {
+        scroller.scrollTo({ left: 0, behavior: "instant" });
       }
     }
 
     function closeDrawer() {
+      clearOpenGuard();
       if (!drawer.open) return;
-      if (scroller) {
+      if (scroller && !reducedMotionMQ.matches) {
         scroller.scrollTo({ left: scroller.offsetWidth, behavior: "auto" });
       } else {
         onDrawerClosed();
@@ -139,7 +164,7 @@
         function (entries) {
           if (!drawer.open) return;
           var entry = entries[entries.length - 1];
-          if (entry.intersectionRatio < visibleThreshold) onDrawerClosed();
+          if (entry.intersectionRatio < visibleThreshold && !isOpening) onDrawerClosed();
           if (entry.intersectionRatio >= 0.99) onDrawerOpened();
         },
         { root: drawer, threshold: [visibleThreshold, 0.99] }

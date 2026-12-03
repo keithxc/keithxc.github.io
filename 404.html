@@ -6,40 +6,47 @@
   <meta name="color-scheme" content="light dark" />
   <script>try{var t=localStorage.getItem("keithmo_theme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
   <title>404 — Page Not Found · KeithMo</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/brand.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="/style.css" />
   <style>
     .not-found {
-      min-height: 100svh;
+      min-block-size: 100dvh;
       display: grid;
       place-items: center;
       padding: 32px 20px;
     }
     .not-found-card {
-      width: min(560px, 100%);
-      padding: 32px;
-      border-radius: var(--radius-lg);
+      inline-size: min(560px, 100%);
+      padding: clamp(28px, 4vw, 44px);
+      border-radius: var(--radius);
       border: 1px solid var(--border);
       background: var(--card);
-      box-shadow: var(--shadow-md);
       text-align: center;
+    }
+    .not-found-seal {
+      display: flex;
+      justify-content: center;
+      margin-block-end: 18px;
     }
     .not-found-code {
       display: inline-block;
-      margin-bottom: 12px;
+      margin-block-end: 10px;
       font-family: var(--font-mono);
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--accent);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      color: var(--accent-warm);
     }
     .not-found-card h1 {
-      margin: 0 0 10px;
-      font-family: var(--font-display);
-      font-size: 1.8rem;
-      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 1.4rem + 2vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.1;
     }
     .not-found-card p {
-      margin: 0 0 24px;
+      margin: 0 auto 28px;
+      max-inline-size: 42ch;
       color: var(--muted);
     }
     .not-found-actions {
@@ -53,6 +60,14 @@
 <body>
   <main class="not-found">
     <div class="not-found-card">
+      <div class="not-found-seal">
+        <a class="avatar-ring avatar-ring-md" href="/" aria-label="KeithMo home">
+          <picture>
+            <source srcset="/assets/avatar-128.webp" type="image/webp" />
+            <img src="/assets/avatar.jpg" width="40" height="40" alt="" />
+          </picture>
+        </a>
+      </div>
       <span class="not-found-code">HTTP 404</span>
       <h1>Page not found</h1>
       <p>The page you requested has moved or no longer exists. Browse all software on the home page instead.</p>

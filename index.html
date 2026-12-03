@@ -7,22 +7,28 @@
   <meta name="google-site-verification" content="IuaOGol3lfgIq-uHWrhfslKQOp09NKkkjckzNI1vvVA" />
   <meta name="color-scheme" content="light dark" />
   <script>try{var t=localStorage.getItem("keithmo_theme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141310" media="(prefers-color-scheme: dark)" />
   <title>KeithMo — Native &amp; Local-First Software</title>
-  <meta name="description" content="Independent native software by KeithMo (@keithxc): DeskPort, SilexNib, Nib, Darkroom Kit, FloatingBall, and tio-gui. Built in C++20/Qt and Swift for macOS, Linux, Windows, and iOS." />
+  <meta name="description" content="Independent native software by KeithMo (@keithxc): DeskPort, SilexNib, Nib, Darkroom Kit, FloatingBall, and tio-gui. Built in C++20/Qt, C17/GTK4, and Swift for macOS, Linux, Windows, and iOS." />
   <meta property="og:title" content="KeithMo — Native &amp; Local-First Software" />
-  <meta property="og:description" content="Independent desktop and Apple-platform apps crafted in native C++20/Qt and Swift — DeskPort, SilexNib, Nib, Darkroom Kit, FloatingBall, and tio-gui." />
+  <meta property="og:description" content="Independent desktop and Apple-platform apps crafted in native C++20/Qt, C17, and Swift — DeskPort, SilexNib, Nib, Darkroom Kit, FloatingBall, and tio-gui." />
   <meta property="og:image" content="https://keithxc.github.io/assets/og-card.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
-  <meta property="og:image:alt" content="KeithMo software portfolio featuring DeskPort, SilexNib, Nib, Darkroom Kit, FloatingBall, and tio-gui" />
+  <meta property="og:image:alt" content="KeithMo independent native software directory featuring DeskPort, SilexNib, Nib, Darkroom Kit, FloatingBall, and tio-gui" />
   <meta property="og:url" content="https://keithxc.github.io/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@HatarXx" />
   <meta name="twitter:title" content="KeithMo — Native &amp; Local-First Software" />
   <meta name="twitter:description" content="DeskPort, SilexNib, Nib, Darkroom Kit, FloatingBall &amp; tio-gui — pure native, local-first software with zero Electron." />
   <meta name="twitter:image" content="https://keithxc.github.io/assets/og-card.png" />
   <link rel="canonical" href="https://keithxc.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="assets/brand.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/instrument-serif-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -31,9 +37,16 @@
   <header class="topbar" id="topBar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#top" aria-label="KeithMo home">
-        <img src="assets/brand.svg" width="30" height="30" alt="" />
-        <span class="brand-name">KeithMo</span>
-        <span class="brand-handle">/ keithxc</span>
+        <span class="avatar-ring avatar-ring-sm">
+          <picture>
+            <source srcset="assets/avatar-128.webp" type="image/webp" />
+            <img src="assets/avatar.jpg" width="34" height="34" alt="" decoding="async" />
+          </picture>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">KeithMo</span>
+          <span class="brand-handle">/ keithxc</span>
+        </span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
@@ -46,14 +59,14 @@
       <div class="topbar-actions">
         <button type="button" id="themeToggle" class="icon-btn theme-toggle">
           <span class="theme-opt-light">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
               <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
             </svg>
             <span class="visually-hidden" data-i18n="theme.toLight">Switch to light theme</span>
           </span>
           <span class="theme-opt-dark">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
             </svg>
             <span class="visually-hidden" data-i18n="theme.toDark">Switch to dark theme</span>
@@ -70,14 +83,14 @@
         </select>
 
         <a class="nav-cta" href="https://github.com/keithxc" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
           </svg>
           <span>GitHub</span>
         </a>
 
         <button type="button" id="menuToggle" class="icon-btn menu-toggle" aria-label="Open menu" data-i18n-aria="nav.openMenu" aria-expanded="false" aria-controls="navDrawer">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7" />
             <line x1="4" y1="12" x2="20" y2="12" />
             <line x1="4" y1="17" x2="20" y2="17" />
@@ -91,9 +104,17 @@
     <div class="drawer-scroller">
       <nav class="drawer-sheet" aria-label="Mobile">
         <div class="drawer-head">
-          <span class="drawer-title">KeithMo</span>
+          <span class="drawer-brand">
+            <span class="avatar-ring avatar-ring-xs">
+              <picture>
+                <source srcset="assets/avatar-128.webp" type="image/webp" />
+                <img src="assets/avatar.jpg" width="28" height="28" alt="" loading="lazy" />
+              </picture>
+            </span>
+            <span class="drawer-title">KeithMo</span>
+          </span>
           <button type="button" id="drawerClose" class="icon-btn" aria-label="Close menu" data-i18n-aria="nav.closeMenu" autofocus>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
               <line x1="6" y1="6" x2="18" y2="18" />
               <line x1="18" y1="6" x2="6" y2="18" />
             </svg>
@@ -114,41 +135,58 @@
           <li><a href="/floatingball/">FloatingBall</a></li>
           <li><a href="/tio-gui/">tio-gui</a></li>
         </ul>
+        <div class="drawer-divider" aria-hidden="true"></div>
+        <ul class="drawer-list drawer-list-sub">
+          <li><a href="https://github.com/keithxc" rel="noopener noreferrer">GitHub (@keithxc) ↗</a></li>
+          <li><a href="https://apps.apple.com/developer/id6810277149" rel="noopener noreferrer">App Store ↗</a></li>
+          <li><a href="https://x.com/HatarXx" rel="noopener noreferrer">X (@HatarXx) ↗</a></li>
+        </ul>
       </nav>
     </div>
   </dialog>
 
   <main id="top">
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow" data-i18n="hero.eyebrow">Independent Software · C++20 / Qt · Swift · NixOS</p>
-          <h1 id="main-content" tabindex="-1" data-i18n="hero.title">Native software built to stay fast, local, and yours.</h1>
+      <div class="wrap">
+        <div class="hero-stage">
+          <div class="hero-seal">
+            <a class="portrait-medallion" href="https://x.com/HatarXx" rel="noopener noreferrer" aria-label="KeithMo on X (@HatarXx)">
+              <picture>
+                <source srcset="assets/avatar.webp" type="image/webp" />
+                <img src="assets/avatar.jpg" width="76" height="76" alt="KeithMo portrait" fetchpriority="high" />
+              </picture>
+            </a>
+            <p class="eyebrow" data-i18n="hero.eyebrow">Independent Software · C++20 / Qt · Swift · NixOS</p>
+          </div>
+
+          <h1 id="main-content" tabindex="-1">
+            <span data-i18n="hero.titleLead">Native software built to stay </span><em class="serif-italic" data-i18n="hero.titleAccent">fast, local, and yours.</em>
+          </h1>
+
           <p class="hero-lead" data-i18n="hero.lead">Independent desktop and Apple-platform apps crafted from first principles — zero Electron shells, no forced cloud accounts, and clean file formats you own outright.</p>
 
           <div class="hero-cta">
             <a class="btn btn-primary" href="#software" data-i18n="hero.explore">Explore Software</a>
             <a class="btn btn-secondary" href="https://apps.apple.com/developer/id6810277149" rel="noopener noreferrer" data-i18n="hero.appStore">App Store</a>
-            <a class="btn btn-ghost" href="https://github.com/keithxc" rel="noopener noreferrer">GitHub</a>
+            <a class="btn-editorial" href="https://x.com/HatarXx" rel="noopener noreferrer">X · @HatarXx <span aria-hidden="true">↗</span></a>
           </div>
-
-          <ul class="hero-stats" role="list">
-            <li><strong data-i18n="hero.stat1Num">6</strong> <span data-i18n="hero.stat1Label">Flagship apps</span></li>
-            <li><strong data-i18n="hero.stat2Num">4</strong> <span data-i18n="hero.stat2Label">On Apple App Store</span></li>
-            <li><strong data-i18n="hero.stat3Num">0</strong> <span data-i18n="hero.stat3Label">Trackers or Electron</span></li>
-          </ul>
         </div>
 
-        <aside class="dock-panel" aria-label="Featured software quick launch" data-i18n-aria="hero.dockAria">
-          <div class="dock-header">
-            <span class="dock-label" data-i18n="hero.dockTitle">App Directory</span>
-            <span class="dock-count">keithxc.github.io</span>
+        <aside class="directory-shelf" aria-label="Featured software quick launch" data-i18n-aria="hero.dockAria">
+          <div class="shelf-head">
+            <span class="shelf-label" data-i18n="hero.dockTitle">App Directory</span>
+            <ul class="hero-stats" role="list">
+              <li><strong data-i18n="hero.stat1Num">6</strong> <span data-i18n="hero.stat1Label">Flagship apps</span></li>
+              <li><strong data-i18n="hero.stat2Num">4</strong> <span data-i18n="hero.stat2Label">On Apple App Store</span></li>
+              <li><strong data-i18n="hero.stat3Num">0</strong> <span data-i18n="hero.stat3Label">Trackers or Electron</span></li>
+            </ul>
           </div>
+
           <ul class="dock-grid" role="list">
             <li>
               <a class="dock-tile" href="/deskport/" data-product-link="deskport">
                 <span class="app-icon app-icon-crop-deskport">
-                  <img src="assets/icons/deskport.svg" width="56" height="56" alt="" fetchpriority="high" />
+                  <img src="assets/icons/deskport.svg" width="54" height="54" alt="" />
                 </span>
                 <span class="dock-name">DeskPort</span>
                 <span class="dock-role" data-i18n="dock.deskport">Remote Desktop</span>
@@ -157,7 +195,7 @@
             <li>
               <a class="dock-tile" href="/silexnib/">
                 <span class="app-icon app-icon-crop-silex">
-                  <img src="assets/icons/silexnib.svg" width="56" height="56" alt="" fetchpriority="high" />
+                  <img src="assets/icons/silexnib.svg" width="54" height="54" alt="" />
                 </span>
                 <span class="dock-name">SilexNib</span>
                 <span class="dock-role" data-i18n="dock.silexnib">Notes &amp; Ink</span>
@@ -166,8 +204,8 @@
             <li>
               <a class="dock-tile" href="/nib-site/index-en.html">
                 <span class="app-icon">
-                  <img class="icon-for-light" src="assets/icons/nib-light.svg" width="56" height="56" alt="" />
-                  <img class="icon-for-dark" src="assets/icons/nib-dark.svg" width="56" height="56" alt="" />
+                  <img class="icon-for-light" src="assets/icons/nib-light.svg" width="54" height="54" alt="" />
+                  <img class="icon-for-dark" src="assets/icons/nib-dark.svg" width="54" height="54" alt="" />
                 </span>
                 <span class="dock-name">Nib</span>
                 <span class="dock-role" data-i18n="dock.nib">Receipts</span>
@@ -178,7 +216,7 @@
                 <span class="app-icon">
                   <picture>
                     <source srcset="assets/icons/darkroom-kit.webp" type="image/webp" />
-                    <img src="assets/icons/darkroom-kit.png" width="56" height="56" alt="" />
+                    <img src="assets/icons/darkroom-kit.png" width="54" height="54" alt="" />
                   </picture>
                 </span>
                 <span class="dock-name">Darkroom Kit</span>
@@ -188,7 +226,7 @@
             <li>
               <a class="dock-tile" href="/floatingball/">
                 <span class="app-icon app-icon-circle">
-                  <img src="assets/icons/floatingball.svg" width="56" height="56" alt="" />
+                  <img src="assets/icons/floatingball.svg" width="54" height="54" alt="" />
                 </span>
                 <span class="dock-name">FloatingBall</span>
                 <span class="dock-role" data-i18n="dock.floatingball">Touch Hub</span>
@@ -199,7 +237,7 @@
                 <span class="app-icon">
                   <picture>
                     <source srcset="assets/icons/tio-gui.webp" type="image/webp" />
-                    <img src="assets/icons/tio-gui.png" width="56" height="56" alt="" />
+                    <img src="assets/icons/tio-gui.png" width="54" height="54" alt="" />
                   </picture>
                 </span>
                 <span class="dock-name">tio-gui</span>
@@ -215,9 +253,12 @@
     <section class="section" id="software">
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <h2 data-i18n="software.heading">Featured Software</h2>
-            <p class="section-sub" data-i18n="software.sub">Each card links directly to the product's dedicated page, downloads, and documentation.</p>
+          <div class="section-title-group">
+            <span class="section-numeral" aria-hidden="true">I</span>
+            <div>
+              <h2 data-i18n="software.heading">Featured Software</h2>
+              <p class="section-sub" data-i18n="software.sub">Each card links directly to the product's dedicated page, downloads, and documentation.</p>
+            </div>
           </div>
           <div class="filter-bar" role="group" aria-label="Filter software by platform" data-i18n-aria="filter.groupAria">
             <button type="button" class="filter-pill" data-filter="all" aria-pressed="true" data-i18n="filter.all">All (6)</button>
@@ -231,15 +272,17 @@
 
         <div class="cards-grid" id="softwareGrid">
           <!-- 1. DeskPort -->
-          <article class="app-card" id="card-deskport" data-tags="desktop ios oss" style="--card-accent-light:#16736E;--card-accent-dark:#5EEAD4;">
+          <article class="app-card" id="card-deskport" data-tags="desktop ios oss">
             <header class="app-card-head">
               <span class="app-icon app-icon-lg app-icon-crop-deskport">
-                <img src="assets/icons/deskport.svg" width="60" height="60" alt="" loading="lazy" />
+                <img src="assets/icons/deskport.svg" width="58" height="58" alt="" loading="lazy" />
               </span>
               <div class="app-card-titles">
                 <div class="app-card-row">
                   <h3><a class="card-link" href="/deskport/" data-product-link="deskport">DeskPort</a></h3>
                   <span class="visit-chip" aria-hidden="true">
+                    <span class="card-index">01</span>
+                    <span class="visit-sep">·</span>
                     <span data-i18n="card.productPage">Product page</span>
                     <span class="arrow">↗</span>
                   </span>
@@ -264,15 +307,17 @@
           </article>
 
           <!-- 2. SilexNib -->
-          <article class="app-card" id="card-silexnib" data-tags="desktop ios" style="--card-accent-light:#2B5B84;--card-accent-dark:#7EB2DF;">
+          <article class="app-card" id="card-silexnib" data-tags="desktop ios">
             <header class="app-card-head">
               <span class="app-icon app-icon-lg app-icon-crop-silex">
-                <img src="assets/icons/silexnib.svg" width="60" height="60" alt="" loading="lazy" />
+                <img src="assets/icons/silexnib.svg" width="58" height="58" alt="" loading="lazy" />
               </span>
               <div class="app-card-titles">
                 <div class="app-card-row">
                   <h3><a class="card-link" href="/silexnib/">SilexNib</a></h3>
                   <span class="visit-chip" aria-hidden="true">
+                    <span class="card-index">02</span>
+                    <span class="visit-sep">·</span>
                     <span data-i18n="card.productPage">Product page</span>
                     <span class="arrow">↗</span>
                   </span>
@@ -297,16 +342,18 @@
           </article>
 
           <!-- 3. Nib -->
-          <article class="app-card" id="card-nib" data-tags="ios" style="--card-accent-light:#C2571A;--card-accent-dark:#FB923C;">
+          <article class="app-card" id="card-nib" data-tags="ios">
             <header class="app-card-head">
               <span class="app-icon app-icon-lg">
-                <img class="icon-for-light" src="assets/icons/nib-light.svg" width="60" height="60" alt="" loading="lazy" />
-                <img class="icon-for-dark" src="assets/icons/nib-dark.svg" width="60" height="60" alt="" loading="lazy" />
+                <img class="icon-for-light" src="assets/icons/nib-light.svg" width="58" height="58" alt="" loading="lazy" />
+                <img class="icon-for-dark" src="assets/icons/nib-dark.svg" width="58" height="58" alt="" loading="lazy" />
               </span>
               <div class="app-card-titles">
                 <div class="app-card-row">
                   <h3><a class="card-link" href="/nib-site/index-en.html">Nib</a></h3>
                   <span class="visit-chip" aria-hidden="true">
+                    <span class="card-index">03</span>
+                    <span class="visit-sep">·</span>
                     <span data-i18n="card.productPage">Product page</span>
                     <span class="arrow">↗</span>
                   </span>
@@ -331,18 +378,20 @@
           </article>
 
           <!-- 4. Darkroom Kit -->
-          <article class="app-card" id="card-darkroom" data-tags="ios" style="--card-accent-light:#C2410C;--card-accent-dark:#F97316;">
+          <article class="app-card" id="card-darkroom" data-tags="ios">
             <header class="app-card-head">
               <span class="app-icon app-icon-lg">
                 <picture>
                   <source srcset="assets/icons/darkroom-kit.webp" type="image/webp" />
-                  <img src="assets/icons/darkroom-kit.png" width="60" height="60" alt="" loading="lazy" />
+                  <img src="assets/icons/darkroom-kit.png" width="58" height="58" alt="" loading="lazy" />
                 </picture>
               </span>
               <div class="app-card-titles">
                 <div class="app-card-row">
                   <h3><a class="card-link" href="/darkroom-kit-site/" data-product-link="darkroom">Darkroom Kit</a></h3>
                   <span class="visit-chip" aria-hidden="true">
+                    <span class="card-index">04</span>
+                    <span class="visit-sep">·</span>
                     <span data-i18n="card.productPage">Product page</span>
                     <span class="arrow">↗</span>
                   </span>
@@ -367,15 +416,17 @@
           </article>
 
           <!-- 5. FloatingBall -->
-          <article class="app-card" id="card-floatingball" data-tags="desktop oss" style="--card-accent-light:#0B63A8;--card-accent-dark:#5AC8FA;">
+          <article class="app-card" id="card-floatingball" data-tags="desktop oss">
             <header class="app-card-head">
               <span class="app-icon app-icon-lg app-icon-circle">
-                <img src="assets/icons/floatingball.svg" width="60" height="60" alt="" loading="lazy" />
+                <img src="assets/icons/floatingball.svg" width="58" height="58" alt="" loading="lazy" />
               </span>
               <div class="app-card-titles">
                 <div class="app-card-row">
                   <h3><a class="card-link" href="/floatingball/">FloatingBall</a></h3>
                   <span class="visit-chip" aria-hidden="true">
+                    <span class="card-index">05</span>
+                    <span class="visit-sep">·</span>
                     <span data-i18n="card.productPage">Product page</span>
                     <span class="arrow">↗</span>
                   </span>
@@ -398,18 +449,20 @@
           </article>
 
           <!-- 6. tio-gui -->
-          <article class="app-card" id="card-tiogui" data-tags="desktop oss" style="--card-accent-light:#D44B18;--card-accent-dark:#F36F39;">
+          <article class="app-card" id="card-tiogui" data-tags="desktop oss">
             <header class="app-card-head">
               <span class="app-icon app-icon-lg">
                 <picture>
                   <source srcset="assets/icons/tio-gui.webp" type="image/webp" />
-                  <img src="assets/icons/tio-gui.png" width="60" height="60" alt="" loading="lazy" />
+                  <img src="assets/icons/tio-gui.png" width="58" height="58" alt="" loading="lazy" />
                 </picture>
               </span>
               <div class="app-card-titles">
                 <div class="app-card-row">
                   <h3><a class="card-link" href="/tio-gui/">tio-gui</a></h3>
                   <span class="visit-chip" aria-hidden="true">
+                    <span class="card-index">06</span>
+                    <span class="visit-sep">·</span>
                     <span data-i18n="card.productPage">Product page</span>
                     <span class="arrow">↗</span>
                   </span>
@@ -438,9 +491,12 @@
     <section class="section section-tinted" id="utilities">
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <h2 data-i18n="util.heading">Web Tools &amp; Open-Source Experiments</h2>
-            <p class="section-sub" data-i18n="util.sub">Focused single-purpose utilities built with the same local-first ethos.</p>
+          <div class="section-title-group">
+            <span class="section-numeral" aria-hidden="true">II</span>
+            <div>
+              <h2 data-i18n="util.heading">Web Tools &amp; Open-Source Experiments</h2>
+              <p class="section-sub" data-i18n="util.sub">Focused single-purpose utilities built with the same local-first ethos.</p>
+            </div>
           </div>
         </div>
 
@@ -448,7 +504,7 @@
           <article class="mini-card">
             <header class="mini-card-head">
               <span class="app-icon app-icon-sm">
-                <img src="assets/icons/bead-pattern.svg" width="44" height="44" alt="" loading="lazy" />
+                <img src="assets/icons/bead-pattern.svg" width="42" height="42" alt="" loading="lazy" />
               </span>
               <div>
                 <h3><a class="card-link" href="/bead-pattern-studio/">Bead Pattern Studio</a></h3>
@@ -465,7 +521,7 @@
           <article class="mini-card">
             <header class="mini-card-head">
               <span class="app-icon app-icon-sm">
-                <img src="assets/icons/voice-input.svg" width="44" height="44" alt="" loading="lazy" />
+                <img src="assets/icons/voice-input.svg" width="42" height="42" alt="" loading="lazy" />
               </span>
               <div>
                 <h3><a class="card-link" href="https://github.com/keithxc/voice-input" rel="noopener noreferrer">Voice Input</a></h3>
@@ -481,7 +537,7 @@
           <article class="mini-card">
             <header class="mini-card-head">
               <span class="app-icon app-icon-sm">
-                <img src="assets/icons/ledgerlens.svg" width="44" height="44" alt="" loading="lazy" />
+                <img src="assets/icons/ledgerlens.svg" width="42" height="42" alt="" loading="lazy" />
               </span>
               <div>
                 <h3><a class="card-link" href="https://github.com/keithxc/ledgerlens" rel="noopener noreferrer">LedgerLens</a></h3>
@@ -500,9 +556,12 @@
     <section class="section" id="craft">
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <h2 data-i18n="craft.heading">Engineering Principles</h2>
-            <p class="section-sub" data-i18n="craft.sub">Every project shares the same baseline constraints from day one.</p>
+          <div class="section-title-group">
+            <span class="section-numeral" aria-hidden="true">III</span>
+            <div>
+              <h2 data-i18n="craft.heading">Engineering Principles</h2>
+              <p class="section-sub" data-i18n="craft.sub">Every project shares the same baseline constraints from day one.</p>
+            </div>
           </div>
         </div>
 
@@ -536,9 +595,16 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="brand" href="#top" aria-label="Back to top">
-          <img src="assets/brand.svg" width="28" height="28" alt="" loading="lazy" />
-          <span class="brand-name">KeithMo</span>
-          <span class="brand-handle">/ keithxc</span>
+          <span class="avatar-ring avatar-ring-md">
+            <picture>
+              <source srcset="assets/avatar-128.webp" type="image/webp" />
+              <img src="assets/avatar.jpg" width="40" height="40" alt="" loading="lazy" />
+            </picture>
+          </span>
+          <span class="brand-wordmark">
+            <span class="brand-name">KeithMo</span>
+            <span class="brand-handle">/ keithxc</span>
+          </span>
         </a>
         <p class="footer-bio" data-i18n="footer.bio">Embedded Linux, multimedia systems, NixOS &amp; independent native software.</p>
         <p class="footer-note" data-i18n="footer.note">Static site on GitHub Pages · Zero cookies · Zero analytics.</p>
