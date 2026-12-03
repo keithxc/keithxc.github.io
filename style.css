@@ -458,7 +458,7 @@
 
   .topbar-actions {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     gap: 8px;
   }
 
@@ -466,9 +466,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    margin: 0;
     min-inline-size: max(36px, var(--target-size));
     min-block-size: max(36px, var(--target-size));
-    padding-inline: 8px;
+    padding: 0 8px;
     border: 1px solid var(--control-border);
     border-radius: var(--radius-sm);
     background: transparent;
@@ -482,15 +483,26 @@
     background: var(--card);
   }
 
+  .lang-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
   .lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
     min-block-size: max(36px, var(--target-size));
-    padding-inline: 10px;
+    block-size: 100%;
+    padding: 0.35rem 28px 0.35rem 11px;
     border: 1px solid var(--control-border);
     border-radius: var(--radius-sm);
     background: transparent;
     color: var(--ink);
     font: inherit;
     font-size: 0.84rem;
+    line-height: 1.2;
     cursor: pointer;
     transition: border-color 0.16s ease, background-color 0.16s ease;
   }
@@ -500,18 +512,27 @@
     background: var(--card);
   }
 
+  .lang-chevron {
+    position: absolute;
+    inset-inline-end: 9px;
+    pointer-events: none;
+    color: var(--muted);
+  }
+
   .nav-cta {
     display: inline-flex;
     align-items: center;
     gap: 7px;
+    margin: 0;
     min-block-size: max(36px, var(--target-size));
-    padding-inline: 13px;
+    padding: 0.35rem 13px;
     border: 1px solid var(--control-border);
     border-radius: var(--radius-sm);
     background: transparent;
     color: var(--ink);
     font-size: 0.84rem;
     font-weight: 500;
+    line-height: 1.2;
     letter-spacing: 0.015em;
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
   }
@@ -1538,7 +1559,7 @@
     }
     .lang-select {
       max-inline-size: 7.4rem;
-      padding-inline: 9px;
+      padding: 0.35rem 24px 0.35rem 9px;
       font-size: 0.82rem;
       text-overflow: ellipsis;
     }
@@ -1680,8 +1701,8 @@
       font-size: 1.25rem;
     }
     .lang-select {
-      max-inline-size: 6.1rem;
-      padding-inline: 7px;
+      max-inline-size: 6.3rem;
+      padding: 0.35rem 22px 0.35rem 8px;
       font-size: 0.78rem;
     }
     .app-card-row {
