@@ -5,7 +5,7 @@ Personal software showcase for **KeithMo (`@keithxc`)**, hosted at [https://keit
 ## Featured Product Pages
 
 - **DeskPort** — [keithxc.github.io/deskport/](https://keithxc.github.io/deskport/) ([GitHub](https://github.com/keithxc/deskport))
-- **SilexNib** — [keithxc.github.io/silexnib/](https://keithxc.github.io/silexnib/) ([GitHub](https://github.com/keithxc/silexnib))
+- **Silex** — [keithxc.github.io/silexnib/](https://keithxc.github.io/silexnib/) ([GitHub](https://github.com/keithxc/silexnib))
 - **Nib** — [keithxc.github.io/nib-site/](https://keithxc.github.io/nib-site/)
 - **Darkroom Kit** — [keithxc.github.io/darkroom-kit-site/](https://keithxc.github.io/darkroom-kit-site/)
 - **FloatingBall** — [keithxc.github.io/floatingball/](https://keithxc.github.io/floatingball/) ([GitHub](https://github.com/keithxc/floatingball))
